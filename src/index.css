@@ -1,0 +1,470 @@
+:root {
+  --monospace: Consolas, monospace;
+  --serif: Georgia, serif;
+  --sans-serif: Helvetica, Arial, sans-serif;
+}
+
+/* make browser translation wrappers non-blocking */
+font {
+  pointer-events: none;
+}
+
+form input:invalid {
+  outline: 1px solid #ed4337;
+  outline-offset: 1px;
+}
+
+input,
+select,
+button {
+  font-size: 1em;
+}
+
+input,
+select,
+textarea {
+  border: 0.5px solid #dbdfe6;
+  border-radius: 0.5px;
+  box-sizing: border-box;
+}
+
+select {
+  height: 1.6em;
+  border-top-color: #abadb3;
+  padding: 0;
+  text-indent: 0px;
+}
+
+input {
+  border-top-color: #abadb3;
+  padding: 2px;
+  text-indent: 1px;
+}
+
+input:read-only {
+  cursor: default;
+}
+
+input[type="radio"] {
+  vertical-align: bottom;
+  cursor: pointer;
+  accent-color: var(--header);
+}
+
+textarea {
+  padding: 3px;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+iframe {
+  border: 0;
+  width: 100%;
+}
+
+.pointer-dragging iframe {
+  pointer-events: none; /* an iframe would swallow the pointer of a drag passing over it */
+}
+
+#map {
+  background-color: #000000;
+  mask-mode: alpha;
+  mask-clip: no-clip;
+  fill-rule: evenodd;
+  user-select: none;
+}
+
+#canvas {
+  position: absolute;
+  pointer-events: none;
+}
+
+input,
+button,
+select,
+a,
+textarea {
+  outline: none;
+}
+
+button,
+select,
+a {
+  cursor: pointer;
+}
+
+.pointer {
+  cursor: pointer !important;
+}
+
+[data-layer="precipitation"] text {
+  font-size: 32px;
+  stroke: none;
+  text-shadow: 1px 1px 1px #9daac9;
+  user-select: none;
+}
+
+[data-layer="population"],
+[data-layer="cells"],
+[data-layer="compass"] {
+  fill: none;
+}
+
+[data-layer="landmass"] {
+  mask: url(#land);
+  fill-rule: evenodd;
+}
+
+[data-layer="lakes"] {
+  mask: url(#water);
+}
+
+[data-layer="lakes"],
+[data-layer="military"],
+[data-layer="ice"],
+[data-layer="emblems"],
+[data-layer="goods"] > [data-group="goodsCells"],
+[data-layer="goods"] > [data-group="goodsIcons"],
+[data-layer="goods"] > [data-group="goodsBurgs"],
+[data-layer="markets"] {
+  cursor: pointer;
+}
+
+[data-layer="markets"] > g > path:not(.pin),
+[data-layer="markets"] > g > use {
+  user-select: none;
+  pointer-events: none;
+}
+
+[data-layer="temperature"] {
+  font-family: var(--sans-serif);
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: central;
+  text-shadow: 0px 0px 10px white;
+  fill-rule: evenodd;
+}
+
+[data-layer="ocean"] > [data-group="oceanLayers"],
+[data-layer="heightmap"] {
+  fill-rule: evenodd;
+}
+
+[data-layer="coastline"] {
+  fill: none;
+  stroke-linejoin: round;
+}
+
+t,
+[data-layer="states"],
+[data-layer="cultures"],
+[data-layer="religions"],
+[data-layer="biomes"],
+#provincesBody,
+[data-layer="heightmap"],
+[data-layer="temperature"],
+[data-layer="texture"],
+[data-layer="landmass"],
+[data-layer="vignette"],
+[data-layer="grid"],
+[data-layer="fogging"] {
+  pointer-events: none;
+}
+
+[data-layer="military"] text {
+  pointer-events: none;
+  user-select: none;
+  stroke: none;
+  fill: #fff;
+  text-shadow: 0 0 4px #000;
+  dominant-baseline: central;
+  text-anchor: middle;
+  font-family: var(--sans-serif);
+  fill-opacity: 1;
+}
+
+[data-layer="military"] use.regimentIcon {
+  pointer-events: none;
+  fill: #fff;
+  text-shadow: 0 0 4px #000;
+}
+
+[data-layer="states"] > [data-group="statesHalo"] {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+[data-layer="states"] > [data-group="statesBody"],
+#provincesBody,
+[data-layer="religions"],
+[data-layer="biomes"],
+[data-layer="cultures"] {
+  stroke-linejoin: round;
+  fill-rule: evenodd;
+}
+
+[data-layer="states"] > [data-group="statesBody"],
+#provincesBody,
+[data-layer="religions"],
+[data-layer="biomes"],
+[data-layer="cultures"] {
+  mask: url(#land);
+}
+
+[data-layer="population"] > [data-group="populationCells"] {
+  stroke-dasharray: none;
+  stroke-linejoin: round;
+  fill-rule: evenodd;
+  mask: url(#land);
+}
+
+[data-layer="borders"] {
+  stroke-linejoin: round;
+  fill: none;
+}
+
+[data-layer="rivers"] {
+  stroke: none;
+  mask: url(#land);
+  cursor: pointer;
+  fill-rule: nonzero;
+}
+
+[data-layer="burgIcons"] [data-group="anchors"] {
+  pointer-events: none;
+}
+
+[data-layer="relief"] {
+  fill-rule: nonzero;
+  cursor: pointer;
+}
+
+[data-layer="burgIcons"] {
+  cursor: pointer;
+}
+
+[data-layer="routes"] {
+  fill: none;
+  cursor: pointer;
+}
+
+[data-layer="journeys"] {
+  fill: none;
+  cursor: pointer;
+  marker-start: url(#journey-start);
+  marker-end: url(#journey-arrow);
+}
+
+i.icon-lock {
+  cursor: pointer;
+}
+
+[data-layer="labels"] {
+  text-anchor: middle;
+  dominant-baseline: central;
+  paint-order: stroke; /* a label stroke is a halo under the glyphs, never an outline over them */
+  stroke-linejoin: round;
+  cursor: pointer;
+}
+
+[data-layer="labels"] text[data-label-type="burg"][data-label-shape="point"] {
+  dominant-baseline: alphabetic;
+  text-anchor: middle;
+}
+
+text.drag {
+  text-shadow: 0 0 1px red;
+}
+
+.draggable {
+  cursor: move;
+}
+
+.tab {
+  border-bottom: 1px solid var(--dark-solid);
+  height: 2.2em;
+  display: flex;
+  justify-content: space-between;
+}
+
+button.options {
+  width: 100%;
+  background-color: var(--bg-main);
+  font-weight: bold;
+  border: none;
+  white-space: nowrap;
+  transition: 0.2s;
+}
+
+button.active {
+  background-color: var(--header);
+  color: white;
+}
+
+button.options:hover {
+  background-color: var(--header-active);
+  color: white;
+}
+
+input[type="color"] {
+  -webkit-appearance: none;
+  cursor: pointer;
+  border: 1px solid #a9a9a9;
+}
+
+input[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+fieldset {
+  border: 1px solid var(--dark-solid);
+}
+
+[data-layer="debug"] path.selected {
+  stroke-width: 0.8;
+  stroke: #da3126;
+  fill: none;
+}
+
+[data-layer="debug"] > text {
+  font-size: 2px;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.italic {
+  font-style: italic;
+}
+
+.hidden {
+  display: none !important;
+}
+
+[data-layer="rulers"] {
+  cursor: pointer;
+  fill: none;
+}
+
+[data-layer="rulers"].editable {
+  cursor: move;
+}
+
+[data-layer="rulers"] .rulerPoints {
+  font-size: calc(4 * var(--px));
+  stroke-width: var(--px);
+  stroke: #4e5a69;
+  fill: yellow;
+  cursor: pointer;
+}
+
+[data-layer="rulers"].editable .rulerPoints {
+  cursor: grab;
+}
+
+[data-layer="rulers"] .rulerPoints .control {
+  fill: #999999;
+}
+
+[data-layer="rulers"] .white {
+  stroke: currentColor;
+}
+
+[data-layer="rulers"] .gray {
+  pointer-events: none;
+}
+
+[data-layer="rulers"][data-labels="false"] text {
+  display: none;
+}
+
+[data-layer="rulers"] text {
+  stroke: none;
+  font-family: var(--serif);
+  fill: #3d3d3d;
+  text-anchor: middle;
+  text-shadow: 0 0 4px white;
+  cursor: pointer;
+}
+
+[data-layer="rulers"] path.planimeter {
+  fill: lightblue;
+  fill-rule: evenodd;
+  fill-opacity: 0.5;
+  stroke: #737373;
+}
+
+[data-layer="grid"] {
+  fill: none;
+}
+
+div.textual select,
+div.textual textarea,
+div.textual input {
+  font-family: var(--monospace);
+}
+
+div.textual fieldset {
+  margin: 3px 3px 5px 0;
+  border-style: dashed;
+}
+
+div.textual span,
+.textual legend {
+  font-size: 0.9em;
+  font-weight: bold;
+}
+
+[data-layer="markers"] {
+  cursor: pointer;
+  font-family: var(--monospace);
+  user-select: none;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+[data-layer="legend"] {
+  cursor: move;
+  user-select: none;
+}
+
+#errorBox {
+  font-size: 0.9em;
+  font-family: var(--monospace);
+  color: #920303;
+  background-color: #dabdbd91;
+  padding: 2px;
+  border: 1px solid var(--header);
+}
+
+[data-layer="debug"] {
+  font-size: 1px;
+  opacity: 0.8;
+}
+
+@media print {
+  div,
+  canvas {
+    display: none;
+  }
+}
+
+@media only screen and (max-width: 420px) {
+  table {
+    width: 100%;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  body {
+    background: #25252a;
+  }
+}
+
+body.view-only #viewbox * {
+  cursor: inherit;
+}
+
+body.view-only [data-layer="scaleBar"] {
+  pointer-events: none;
+}
