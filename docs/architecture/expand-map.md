@@ -16,6 +16,17 @@ Tools -> Create -> Expand adds area on any side of a finished map. The old map s
 
 The result is an ordinary FMG map: it is saved as a `.map` of the current version and loads in the upstream Generator. Old `.map` files are migrated by the usual loader first.
 
+## Cost
+
+Measured from a 3 000-cell map in Node, and in Chromium from a 10 000-cell one. Time grows faster than the cell count.
+
+| Cells   | Time               | Memory                    |
+| ------- | ------------------ | ------------------------- |
+| 100 000 | 16 s               | 0.6 GB                    |
+| 300 000 | 85 s               | 1.4 GB                    |
+| 950 000 | 6.6 min (Node)     | 3.2 GB                    |
+| 950 000 | 6.5 min (Chromium) | 1.8 GB heap, 316 MB `.map` |
+
 ## Known limits
 
 - The new area has no cultures, states or burgs: use the Regenerate tools to fill it.
