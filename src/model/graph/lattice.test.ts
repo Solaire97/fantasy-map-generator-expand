@@ -215,3 +215,66 @@ describe("Lattice.shiftSlot", () => {
     }
   });
 });
+
+describe("Lattice.expandPoints", () => {
+  const parentAt = (sampling: Sampling, width = 640, height = 400, points = 2000) => {
+    const spacing = getSpacing(points, width, height);
+    const placed = Lattice.placePoints({ sampling, width, height, spacing, jitter: 0.9 }, Alea("parent"));
+    return { parent: { sampling, spacing, ...placed }, width, height, spacing };
+  };
+
+  it.each(SAMPLINGS)("keeps every point of the %s lattice, moved by the shift", sampling => {
+    const { parent, width, height, spacing } = parentAt(sampling);
+    const shift = Lattice.snapShift(spacing * 3.2, spacing * 2.1, parent);
+    const settings = { sampling, width: width + shift.x + 200, height: height + shift.y + 120, spacing, jitter: 0.9 };
+
+    const expanded = Lattice.expandPoints(parent, settings, shift, Alea("new"));
+
+    expect(expanded.points.length).toBe(expanded.cellsX * expanded.cellsY);
+    expect(expanded.points.length).toBeGreaterThan(parent.points.length);
+    parent.points.forEach(([x, y], slot) => {
+      const [nx, ny] = expanded.points[expanded.slots[slot]];
+      expect(nx).toBeCloseTo(x + shift.x, 1);
+      expect(ny).toBeCloseTo(y + shift.y, 1);
+    });
+    expect(new Set(expanded.slots).size).toBe(parent.points.length);
+  });
+
+  it("grows without moving the points when nothing is added", () => {
+    const { parent, width, height, spacing } = parentAt("square");
+    const same = Lattice.expandPoints(
+      parent,
+      { sampling: "square", width, height, spacing, jitter: 0.9 },
+      { rows: 0, x: 0, y: 0 },
+      Alea("new")
+    );
+    expect(same.points).toEqual(parent.points);
+    expect(Array.from(same.slots)).toEqual(parent.points.map((_, slot) => slot));
+  });
+
+  it("refuses an extent that cannot hold the old lattice", () => {
+    const { parent, width, height, spacing } = parentAt("square");
+    expect(() =>
+      Lattice.expandPoints(
+        parent,
+        { sampling: "square", width: width - 100, height, spacing, jitter: 0.9 },
+        { rows: 0, x: 0, y: 0 },
+        Alea("new")
+      )
+    ).toThrow();
+  });
+
+  it("builds a valid Voronoi diagram around the old points", () => {
+    const { parent, width, height, spacing } = parentAt("square");
+    const shift = Lattice.snapShift(0, spacing * 4, parent);
+    const expanded = Lattice.expandPoints(
+      parent,
+      { sampling: "square", width: width + 100, height: height + shift.y, spacing, jitter: 0.9 },
+      shift,
+      Alea("new")
+    );
+    const { cells } = calculateVoronoi(expanded.points, expanded.boundary);
+    expect(cells.i.length).toBe(expanded.points.length);
+    expect(cells.c.every(neighbors => neighbors.length > 0)).toBe(true);
+  });
+});

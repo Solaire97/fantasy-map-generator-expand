@@ -447,6 +447,12 @@ export const MAP_COMMANDS: MapCommand[] = [
     run: () => Controllers.TransformTool.open()
   },
   {
+    id: "openExpandTool",
+    name: t("Expand Map"),
+    aliases: "grow enlarge extend add area",
+    run: () => Controllers.ExpandTool.open()
+  },
+  {
     id: "openWrapTool",
     name: t("Wrap Tool"),
     link: true,

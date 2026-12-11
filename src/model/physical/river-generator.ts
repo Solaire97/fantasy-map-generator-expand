@@ -768,6 +768,7 @@ class RiverModule {
 
     const smallLength = this.getSmallLength();
     const byId = this.byId();
+    this.breakParentCycles(rivers, byId);
     for (const river of rivers) {
       river.parent = this.getParent(river.i, byId);
       river.basin = this.getBasin(river.i, byId);
@@ -992,8 +993,31 @@ class RiverModule {
   }
 
   getBasin(r: number, byId = this.byId()): number {
-    const parent = this.getParent(r, byId);
-    return parent === r ? r : this.getBasin(parent, byId);
+    for (let hops = byId.size; hops > 0; hops--) {
+      const parent = this.getParent(r, byId);
+      if (parent === r) break;
+      r = parent;
+    }
+    return r;
+  }
+
+  /** two rivers reaching one cell can each be taken for the other's tributary: the one met last becomes a mainstem */
+  private breakParentCycles(rivers: River[], byId: Map<number, River>) {
+    for (const start of rivers) {
+      const seen = new Set([start.i]);
+      for (
+        let river = start, parent = byId.get(river.parent);
+        parent && parent !== river;
+        parent = byId.get(river.parent)
+      ) {
+        if (seen.has(parent.i)) {
+          river.parent = river.i;
+          break;
+        }
+        seen.add(parent.i);
+        river = parent;
+      }
+    }
   }
 
   private byId(): Map<number, River> {

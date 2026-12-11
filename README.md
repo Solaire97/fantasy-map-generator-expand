@@ -1,4 +1,17 @@
-# Fantasy Map Generator
+# Fantasy Map Generator — Expand fork
+
+A fork of Azgaar's [Fantasy Map Generator](https://github.com/Azgaar/Fantasy-Map-Generator) (MIT, see [LICENSE](LICENSE)) at v1.161.0 with one addition: **Tools → Create → Expand**, which grows a finished map on any side, keeping the existing map point for point with all its data, and generating terrain, biomes and rivers for the new area. Everything else is upstream FMG, and `.map` files stay compatible both ways. Details: [docs/architecture/expand-map.md](docs/architecture/expand-map.md).
+
+_Italiano_: fork del Fantasy Map Generator di Azgaar con in più lo strumento **Strumenti → Crea → Espandi**, che allarga una mappa già fatta su qualsiasi lato senza toccare quella esistente (burgh, stati, fiumi, rotte, marcatori restano dove sono) e genera terreno, biomi e fiumi per la zona nuova. Tutte le funzioni di FMG restano disponibili e i file `.map` sono compatibili in entrambe le direzioni.
+
+```sh
+npm ci
+npm run dev
+```
+
+---
+
+## About upstream FMG
 
 Azgaar's _Fantasy Map Generator_ is a free web application that helps fantasy writers, game masters, and cartographers create and edit fantasy maps.
 

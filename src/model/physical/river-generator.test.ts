@@ -274,6 +274,20 @@ describe("locked rivers", () => {
     expect(pack.rivers[0]).toMatchObject({ name: "Kept", type: "Brook" });
   });
 
+  it("breaks a loop of rivers that each flow into the other", () => {
+    const kept = { name: "Kept", type: "Brook", lock: true, mouth: 1 };
+    pack.rivers = [
+      river(1, [0, 1, 11], { ...kept, parent: 2 }),
+      river(2, [3, 4, 11], { ...kept, parent: 1 }),
+      river(3, [5, 6, 11], { ...kept, parent: 2 })
+    ];
+
+    Rivers.specify();
+
+    expect(pack.rivers.map(({ parent }) => parent)).toEqual([2, 2, 2]);
+    expect(pack.rivers.map(({ basin }) => basin)).toEqual([2, 2, 2]);
+  });
+
   it("locks and unlocks a river", () => {
     pack.rivers = [river(1, [0, 1])];
     Rivers.setLocked(1, true);

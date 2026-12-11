@@ -6,7 +6,7 @@ import type { GridCells, GridGraph } from "@/types/grid-graph";
 import { SEA_LEVEL } from "@/utils/height-utils";
 import { log } from "@/utils/logger";
 import { rn } from "@/utils/number-utils";
-import { Lattice } from "./lattice";
+import { Lattice, type LatticeShift } from "./lattice";
 import { calculateVoronoi } from "./voronoi";
 
 /** square pixels over the map, row by row, each holding the cell under its centre */
@@ -45,6 +45,25 @@ class GridModule {
     this.resetHeights(graph);
 
     return graph;
+  }
+
+  /** the graph of a larger map: every point of the parent keeps its place, moved by the lattice shift */
+  expand(
+    parent: GridGraph,
+    shift: LatticeShift,
+    seed: string,
+    settings: MapData["graph"] = options.map.graph
+  ): { graph: GridGraph; slots: Int32Array } {
+    Math.random = Alea(seed); // rolls the new points only, the old ones are carried over
+    const { width, height, sampling, jitter } = settings;
+    const { spacing } = parent;
+    const lattice = Lattice.expandPoints(parent, { sampling, width, height, spacing, jitter }, shift, Math.random);
+
+    const { slots, ...placed } = lattice;
+    const { cells, vertices } = calculateVoronoi(placed.points, placed.boundary);
+    const graph = { sampling, spacing, ...placed, cells, vertices } as GridGraph;
+    this.resetHeights(graph);
+    return { graph, slots };
   }
 
   /**

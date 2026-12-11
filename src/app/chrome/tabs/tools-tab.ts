@@ -214,6 +214,7 @@ const TEMPLATE = /* html */ `
   <div class="grid">
     <button id="openSubmapTool" data-tip="${t("Click to generate a submap from the current viewport")}">${t("Submap")}</button>
     <button id="openTransformTool" data-tip="${t("Click to transform the map")}">${t("Transform")}</button>
+    <button id="openExpandTool" data-tip="${t("Click to add new area around the map")}">${t("Expand")}</button>
     <button id="openWrapTool" data-tip="${t("Adjust cell shapes with a brush")}">${t("Wrap")}</button>
   </div>
 `;

@@ -488,6 +488,10 @@ Map size in pixels is irrelevant, the detail is assigned by the points number: t
 
 Yes, set the new width and height in the Transform tool (Tools -> Create -> Transform). The current map stays in the center at the same scale: the added space becomes sea, and whatever falls outside a smaller frame is cut off. The points number is kept, so a larger frame makes the cells larger; raise Points by about the same factor as the area grows to keep the details
 
+### Can I add more area around an existing map without changing it?
+
+Yes, use Tools -> Create -> Expand. Enter how many pixels to add on each side and choose the terrain of the new area (islands and continents, continents, archipelago or open sea), its land amount and seed. The existing map stays exactly where it is with all its data (burgs, states, routes, rivers, markers, zones, labels); the new area gets its own terrain, biomes and, optionally, rivers, but no cultures or states: use the Regenerate tools to fill it. The scale in km per pixel is kept; if the map would leave the globe, its latitude and longitude are compressed. The limit is 100 000 cells. Save the .map file first: like Transform, the operation is irreversible
+
 ### Is there any way to remove capitals for states?
 
 Every state must have a capital, so it cannot be removed. You can only hide capitals visually: toggle off the whole Burg icons or Labels layer, or set the opacity of the capital group to 0 in the Style menu

@@ -123,6 +123,35 @@ class LatticeModule {
     return { cellsX, cellsY, points, boundary };
   }
 
+  /**
+   * grid points of a larger map: the parent points keep their place moved by the shift, only the new slots are rolled.
+   * `slots` holds the new slot of every parent point
+   */
+  expandPoints(
+    parent: LatticeGraph & { points: Point[] },
+    settings: LatticeSettings,
+    shift: LatticeShift,
+    random: () => number
+  ): LatticePoints & { slots: Int32Array } {
+    const placed = this.placePoints(settings, random);
+    const slots = new Int32Array(parent.points.length);
+    const { cellsX, cellsY, points } = placed;
+    const { width, height } = settings;
+    const { dx, rowOffset } = this.getSteps(parent.sampling, parent.spacing);
+
+    parent.points.forEach(([x, y], slot) => {
+      const row = Math.floor(slot / parent.cellsX) + shift.rows;
+      const rowShift = this.getRowShift(row, rowOffset) - this.getRowShift(row - shift.rows, rowOffset);
+      const col = (slot % parent.cellsX) + Math.round((shift.x - rowShift) / dx);
+      if (row < 0 || row >= cellsY || col < 0 || col >= cellsX)
+        throw new Error("The new map does not hold the old one");
+      slots[slot] = row * cellsX + col;
+      points[slots[slot]] = [Math.min(rn(x + shift.x, 2), width), Math.min(rn(y + shift.y, 2), height)];
+    });
+
+    return { ...placed, slots };
+  }
+
   /** the slot the point falls into: the cell itself on a regular square lattice, a close guess otherwise */
   findSlot(x: number, y: number, { sampling, spacing, cellsX, cellsY }: LatticeGraph): number {
     const { dx, dy, rowOffset } = this.getSteps(sampling, spacing);
