@@ -1,5 +1,14 @@
 import { cellsDensityColor } from "@/data/graph-density";
-import { Expand, type ExpandPlan, type ExpandRequest, MAX_CELLS, SIDES, type Side, type Sides } from "@/model/expand";
+import {
+  COMFORT_CELLS,
+  Expand,
+  type ExpandPlan,
+  type ExpandRequest,
+  MAX_CELLS,
+  SIDES,
+  type Side,
+  type Sides
+} from "@/model/expand";
 import { registerMap } from "@/model/map-history";
 import { MapRestoration } from "@/model/map-restoration";
 import { Options } from "@/model/options/options-model";
@@ -161,7 +170,10 @@ function update(): ExpandPlan {
     plan.exceeds
       ? `<span style="color: #b36b00">${t("Beyond the globe: latitudes and longitudes are compressed to fit it")}</span>`
       : "",
-    `<span style="color: ${cellsDensityColor(plan.cells)}">${t("{{cells}} cells", { cells: plan.cells })}</span>${tooMany ? ` — ${t("too many, the limit is {{limit}}", { limit: MAX_CELLS })}` : ""}`
+    `<span style="color: ${cellsDensityColor(plan.cells)}">${t("{{cells}} cells", { cells: plan.cells })}</span>${tooMany ? ` — ${t("too many, the limit is {{limit}}", { limit: MAX_CELLS })}` : ""}`,
+    plan.cells > COMFORT_CELLS && !tooMany
+      ? `<span style="color: #b12117">${t("More than {{limit}} cells: the expansion takes minutes, and the map is heavy to draw and save", { limit: COMFORT_CELLS })}</span>`
+      : ""
   ].join("<br>");
 
   layoutPreview(plan);

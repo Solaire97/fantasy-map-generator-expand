@@ -490,7 +490,7 @@ Yes, set the new width and height in the Transform tool (Tools -> Create -> Tran
 
 ### Can I add more area around an existing map without changing it?
 
-Yes, use Tools -> Create -> Expand. Enter how many pixels to add on each side and choose the terrain of the new area (islands and continents, continents, archipelago or open sea), its land amount and seed. The existing map stays exactly where it is with all its data (burgs, states, routes, rivers, markers, zones, labels); the new area gets its own terrain, biomes and, optionally, rivers, but no cultures or states: use the Regenerate tools to fill it. The scale in km per pixel is kept; if the map would leave the globe, its latitude and longitude are compressed. The limit is 100 000 cells. Save the .map file first: like Transform, the operation is irreversible
+Yes, use Tools -> Create -> Expand. Enter how many pixels to add on each side and choose the terrain of the new area (islands and continents, continents, archipelago or open sea), its land amount and seed. The existing map stays exactly where it is with all its data (burgs, states, routes, rivers, markers, zones, labels); the new area gets its own terrain, biomes and, optionally, rivers, but no cultures or states: use the Regenerate tools to fill it. The scale in km per pixel is kept; if the map would leave the globe, its latitude and longitude are compressed. The limit is 1 000 000 cells, but FMG is made for up to 100 000: above that the expansion takes minutes and the map is heavy to draw and save. Save the .map file first: like Transform, the operation is irreversible
 
 ### Is there any way to remove capitals for states?
 

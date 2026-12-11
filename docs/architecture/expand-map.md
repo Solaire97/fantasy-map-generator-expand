@@ -10,7 +10,7 @@ Tools -> Create -> Expand adds area on any side of a finished map. The old map s
 - **Terrain**: `src/model/physical/new-terrain.ts` makes gradient noise (seeded) and cuts it at the sea level so the asked share of the new area is land. Near the seam the heights are blended with the old edge, so there is no cliff. Precipitation is blended the same way.
 - **Rivers**: with "Generate rivers" the old rivers are locked for the run, so they keep their course and the new ones flow around them.
 - **Geography**: the scale in km per pixel is kept. When the map would leave the globe its latitude and longitude are compressed (the UI shows a warning).
-- **Cells**: the new map is capped at 100 000 cells; the points density is the step nearest to the new cell count.
+- **Cells**: the new map is capped at 1 000 000 cells. FMG itself offers up to 100 000, so beyond that the dialog warns: expansion takes minutes, and the map is heavy to draw and save. The points density is the step nearest to the new cell count (at most 13).
 
 ## Compatibility
 

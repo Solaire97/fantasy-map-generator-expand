@@ -33,7 +33,8 @@ export interface ExpandPlan {
   density: number; // the density step closest to the cell count
 }
 
-export const MAX_CELLS = POINTS_BY_DENSITY[13];
+export const COMFORT_CELLS = POINTS_BY_DENSITY[13]; // the most the Points slider offers; beyond it everything is slow and heavy
+export const MAX_CELLS = 1_000_000;
 const BLEND_CELLS = 8; // how many cells the old edge takes to give way to the generated terrain
 
 const smoothstep = (value: number) => {
